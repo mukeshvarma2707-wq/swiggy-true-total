@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiggy True-Total Budget Finder | Campus Mode</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">SWIGGY</span>
+        <div>
+          <h1>True-Total Budget Finder</h1>
+          <p class="subtitle">Zero-Surprise UPI Checkout • Vellore Campus Pilot</p>
+          <span id="mcp-live-pill" style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#f3f4f6;color:#4b5563;margin-left:10px;">
+          <span id="mcp-live-dot" style="width:8px;height:8px;border-radius:50%;background:#9ca3af;"></span>
+          <span id="mcp-live-text">Checking Swiggy MCP...</span>
+        </span>
+        </div>
+      </div>
+
+      <div class="mode-switch-box">
+        <label class="toggle-label">
+          <input type="checkbox" id="xrayToggle" />
+          <span class="toggle-pill"></span>
+          <span>Swiggy Margin X-Ray (Judge View)</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- AI Concierge Prompt Bar -->
+    <section class="concierge-card">
+      <div class="concierge-header">
+        <span class="mcp-pill">⚡ Swiggy MCP Concierge</span>
+        <span class="hint">Ask naturally — we filter by final payable UPI amount, not base menu price</span>
+      </div>
+      <form id="conciergeForm" class="concierge-form">
+        <input
+          type="text"
+          id="conciergeInput"
+          placeholder='Try: "I have ₹160 in UPI, find me a filling veg dinner"'
+        />
+        <button type="submit" class="btn-primary">Find Meals</button>
+      </form>
+      <div class="quick-prompts">
+        <button type="button" class="chip" data-prompt="I have ₹160 in UPI, find me a filling veg dinner">₹160 Veg Dinner</button>
+        <button type="button" class="chip" data-prompt="Broke month-end: under ₹135 total">₹135 Month-End Survival</button>
+        <button type="button" class="chip" data-prompt="Non-veg meal under ₹165 total">₹165 Non-Veg Feast</button>
+      </div>
+    </section>
+
+    <!-- Controls & UPI Wallet Slider -->
+    <section class="controls-grid">
+      <div class="wallet-box">
+        <div class="wallet-top">
+          <label for="walletSlider">Exact UPI Wallet Cap</label>
+          <span class="wallet-value" id="walletDisplay">₹160</span>
+        </div>
+        <input type="range" id="walletSlider" min="100" max="280" step="5" value="160" />
+        <div class="slider-ticks">
+          <span>₹100</span>
+          <span>₹150</span>
+          <span>₹200</span>
+          <span>₹280</span>
+        </div>
+      </div>
+
+      <div class="filters-box">
+        <div class="filter-group">
+          <label>Dietary</label>
+          <select id="dietaryFilter">
+            <option value="all">All (Veg & Non-Veg)</option>
+            <option value="veg">Pure Veg Only</option>
+            <option value="non-veg">Non-Veg Only</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Category</label>
+          <select id="categoryFilter">
+            <option value="all">All Food</option>
+            <option value="Meal">Full Meals</option>
+            <option value="Combo">Combos</option>
+            <option value="Snack">Snacks</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Sort By</label>
+          <select id="sortFilter">
+            <option value="value_score">Best Value + Margin</option>
+            <option value="lowest_price">Lowest True Total</option>
+            <option value="highest_satiety">Most Filling (Satiety)</option>
+          </select>
+        </div>
+
+        <div class="filter-group checkbox-group">
+          <label>
+            <input type="checkbox" id="oneLiteToggle" />
+            Swiggy One Lite
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anti-Clickbait Summary Banner -->
+    <section class="stats-bar" id="statsBar">
+      <div class="stat-item">
+        <span class="stat-num" id="statEligible">0</span>
+        <span class="stat-lbl">Honest Matches Under Cap</span>
+      </div>
+      <div class="stat-item trap-stat clickable-stat" id="trapCardToggle" title="Click to inspect blocked clickbait dishes">
+        <span class="stat-num" id="statTraps">0</span>
+        <div>
+          <span class="stat-lbl">Hidden Fee Traps Blocked</span>
+          <div class="inspect-link">Click to inspect traps ▾</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" id="statScanned">0</span>
+        <span class="stat-lbl">Campus Dishes Audited</span>
+      </div>
+    </section>
+
+    <!-- Collapsible Blocked Fee Traps Drawer -->
+    <section id="trapsDrawer" class="traps-drawer hidden">
+      <div class="traps-drawer-header">
+        <strong>🚫 Anti-Clickbait Shield: Dishes Filtered Out Due to Checkout Fee Shock</strong>
+        <span class="hint">Menu price looked ≤ your cap, but delivery/packaging/GST pushed final bill over budget</span>
+      </div>
+      <div id="trapsList" class="traps-list"></div>
+    </section>
+
+    <!-- Results Grid -->
+    <section id="resultsGrid" class="results-grid"></section>
+  </main>
+
+  <!-- MCP Checkout Modal -->
+  <div id="checkoutModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚡ Swiggy MCP Checkout Execution</h3>
+        <button id="closeModalBtn" class="close-btn">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

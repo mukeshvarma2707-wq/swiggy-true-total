@@ -1,0 +1,42 @@
+[
+  {
+    "code": "CAMPUS40",
+    "restaurant_id": "REST_ZAIKA",
+    "description": "Flat ₹52 OFF on orders above ₹155",
+    "discount_type": "flat",
+    "discount_value": 52.0,
+    "max_discount_cap": 52.0,
+    "min_order_value": 155.0,
+    "co_funded_merchant_pct": 0.70
+  },
+  {
+    "code": "LIMRA25",
+    "restaurant_id": "REST_LIMRA",
+    "description": "Flat ₹25 OFF on orders above ₹135",
+    "discount_type": "flat",
+    "discount_value": 25.0,
+    "max_discount_cap": 25.0,
+    "min_order_value": 135.0,
+    "co_funded_merchant_pct": 0.65
+  },
+  {
+    "code": "TRYNEW20",
+    "restaurant_id": null,
+    "description": "20% OFF up to ₹30 on orders above ₹115",
+    "discount_type": "percent",
+    "discount_value": 20.0,
+    "max_discount_cap": 30.0,
+    "min_order_value": 115.0,
+    "co_funded_merchant_pct": 0.60
+  },
+  {
+    "code": "MEGA60",
+    "restaurant_id": null,
+    "description": "60% OFF up to ₹120 (Min Order ₹249 - Classic High MOV Trap)",
+    "discount_type": "percent",
+    "discount_value": 60.0,
+    "max_discount_cap": 120.0,
+    "min_order_value": 249.0,
+    "co_funded_merchant_pct": 0.50
+  }
+]

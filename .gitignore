@@ -1,0 +1,16 @@
+# Secrets & live Swiggy MCP session caches
+.env
+data/.swiggy_mcp_tokens.json
+data/.swiggy_live_cache.json
+
+# Python / virtual environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
